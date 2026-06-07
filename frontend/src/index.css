@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+* {
+  font-family: 'Noto Sans Lao', sans-serif;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
