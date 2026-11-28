@@ -158,7 +158,7 @@ const Payment = ({ orderId, onBack }) => {
   const { order, items } = orderData
   const remainingAmount = parseFloat(order.total_amount) - parseFloat(order.total_paid)
   const isUnpaidOrPartial = order.payment_status === 'Unpaid' || order.payment_status === 'Partial'
-  const isRefundDue = ['Refund Due', 'Paid', 'Partial'].includes(order.payment_status)
+  const isRefundDue = order.payment_status === 'Refund Due'
 
   return (
     <div className="space-y-6">

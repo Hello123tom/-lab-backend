@@ -3,6 +3,9 @@ import axios from 'axios'
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
 })
+// const api = axios.create({
+//   baseURL: 'https://lab-backend-production-eb89.up.railway.app',
+// })
 
 // Request interceptor — attach token
 api.interceptors.request.use((config) => {

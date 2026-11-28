@@ -22,7 +22,7 @@ const Layout = ({ children }) => {
     },
     {
       permission: 'can_process_payment',
-      label: 'ພະນັກງານເງິນ',
+      label: 'ພະນັກງານການເງິນ',
       path: '/cashier',
       icon: '💰'
     },

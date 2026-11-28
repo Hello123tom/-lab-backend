@@ -8,10 +8,18 @@ const app = express();
 
 // Middleware
 app.use(express.json());
+app.use(cors())
 
-app.use(cors({
-  origin: 'https://your-app.vercel.app'
-}))
+// app.use(cors({
+//   origin: 'lab-frontend-lake.vercel.app'
+// }))
+
+// app.use(cors({
+//   origin: 'https://lab-frontend-lake.vercel.app',
+//   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+//   allowedHeaders: ['Content-Type', 'Authorization'],
+//   credentials: true
+// }))
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));

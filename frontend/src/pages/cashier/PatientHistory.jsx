@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import api from '../../lib/axios'
 import OrderCreate from './OrderCreate'
 import Payment from './Payment'
 import PatientForm from './PatientForm'
 
 const PatientHistory = ({ patient, onBack }) => {
+  const navigate = useNavigate()
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -82,7 +84,8 @@ const PatientHistory = ({ patient, onBack }) => {
   }
 
   const canCancelOrder = (order) => {
-  return order.Payment_Status === 'Unpaid' || order.Payment_Status === 'No Charge'
+  return (order.Payment_Status === 'Unpaid' || order.Payment_Status === 'No Charge')
+    && (order.Queue_Status == null || order.Queue_Status === 'Waiting')
 }
 
   const handleCancelOrder = async (orderId) => {
@@ -242,6 +245,15 @@ const PatientHistory = ({ patient, onBack }) => {
                         >
                           ລາຍລະອຽດ
                         </button>
+                        {(order.Payment_Status === 'Paid' || order.Payment_Status === 'No Charge') && (
+                          <button
+                            onClick={() => navigate(`/technician/result/${order.Order_ID}`)}
+                            className="px-4 py-2 rounded-lg text-white font-medium transition-all duration-200 hover:opacity-90"
+                            style={{ backgroundColor: '#3b82f6' }}
+                          >
+                            ພິມໃບຜົນ
+                          </button>
+                        )}
                         {canCancelOrder(order) && (
                           <button
                             onClick={() => handleCancelOrder(order.Order_ID)}

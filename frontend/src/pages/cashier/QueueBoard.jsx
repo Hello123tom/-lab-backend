@@ -144,7 +144,7 @@ const QueueBoard = () => {
                   <div className="flex items-center gap-2">
                     {getPaymentStatusBadge(queue.Payment_Status)}
                     <span className="text-sm text-gray-500">
-                      {queue.Status === 'Calling' ? 'ກຳລັງເອີ້ນ' : 'ກຳລັງຕຣວ'}
+                      {queue.Status === 'Calling' ? 'ກຳລັງເອີ້ນ' : 'ກຳລັງຕວດ'}
                     </span>
                   </div>
                 </div>
@@ -153,7 +153,7 @@ const QueueBoard = () => {
           </div>
         ) : (
           <div className="text-center py-8 text-gray-500" style={{ fontFamily: 'Noto Sans Lao, sans-serif' }}>
-            ບໍ່ມີຄິີວທີ່ກຳລັງເຮັດ
+            ບໍ່ມີຄິວທີ່ກຳລັງເຮັດ
           </div>
         )}
       </div>

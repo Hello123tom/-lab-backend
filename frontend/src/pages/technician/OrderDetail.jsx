@@ -292,7 +292,7 @@ const OrderDetail = () => {
           </button>
           <button
             onClick={() => handleApprove(item.result_id)}
-            disabled={!order?.can_print_result}
+            disabled={order?.can_print_result === 0}
             className="px-4 py-2 rounded-lg bg-green-500 text-white font-medium transition-all duration-200 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             ອະນຸມັດຜົນ
@@ -365,7 +365,7 @@ const OrderDetail = () => {
               </div>
             )}
           </div>
-          {order?.can_print_result === 1 && items.some(item => item.item_status === 'Reported') && (
+          {items.some(item => item.item_status === 'Reported') && (order?.payment_status === 'Paid' || order?.payment_status === 'No Charge') && (
             <button
               onClick={() => navigate(`/technician/result/${orderId}`)}
               className="px-6 py-3 rounded-lg text-white font-medium transition-all duration-200 hover:opacity-90"

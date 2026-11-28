@@ -58,7 +58,16 @@ const LabResultReport = () => {
   })
 
   const reportedItems = items.filter(item => item.item_status === 'Reported')
-  const canPrint = user?.permissions?.can_print_result === 1
+  const canPrint = reportedItems.length > 0
+    && (order?.payment_status === 'Paid' || order?.payment_status === 'No Charge')
+
+  const handleBack = () => {
+    if (user?.role === 'Cashier') {
+      navigate('/cashier')
+    } else {
+      navigate(`/technician/order/${orderId}`)
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -73,7 +82,7 @@ const LabResultReport = () => {
         >
           <div className="flex items-center justify-between">
             <button
-              onClick={() => navigate(`/technician/order/${orderId}`)}
+              onClick={handleBack}
               className="px-6 py-3 rounded-lg text-white font-medium transition-all duration-200 hover:opacity-90"
               style={{ backgroundColor: '#1e3a5f' }}
             >

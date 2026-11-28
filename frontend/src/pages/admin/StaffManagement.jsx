@@ -249,13 +249,13 @@ const StaffManagement = () => {
                     ລະຫັດພະນັກງານ
                   </th>
                   <th className="text-left py-3 px-4 font-semibold" style={{ color: '#1e3a5f' }}>
-                    ຊື່ ໻ລະ ນາມສະກຸນ
+                    ຊື່ ແລະ ນາມສະກຸນ
                   </th>
                   <th className="text-left py-3 px-4 font-semibold" style={{ color: '#1e3a5f' }}>
                     ຊື່ຜູ້ໃຊ້
                   </th>
                   <th className="text-left py-3 px-4 font-semibold" style={{ color: '#1e3a5f' }}>
-                    ບົດບາດ
+                    ຕຳແໜ່ງ
                   </th>
                   <th className="text-left py-3 px-4 font-semibold" style={{ color: '#1e3a5f' }}>
                     ສະຖານະ

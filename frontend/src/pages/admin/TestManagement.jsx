@@ -210,7 +210,7 @@ const TestManagement = () => {
       >
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold" style={{ color: '#1e3a5f' }}>
-            ຈັດການລາຍການຕວດ ໻ລະ ໝວດໝູ່
+            ຈັດການລາຍການຕວດ ແລະ ໝວດໝູ່
           </h1>
           <button
             onClick={() => navigate('/admin')}

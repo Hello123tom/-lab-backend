@@ -416,6 +416,21 @@ router.put('/categories/:id', auth, permission('can_manage_prices'), async (req,
   }
 });
 
+// GET /api/admin/revenue/earliest
+// Returns the earliest payment date in the system
+router.get('/revenue/earliest', auth, permission('can_view_revenue'), async (req, res) => {
+  try {
+    const [result] = await pool.query(
+      'SELECT MIN(DATE(Payment_Date)) AS earliest_date FROM Payments'
+    );
+    const earliest = result[0]?.earliest_date || null;
+    res.json({ success: true, data: { earliest_date: earliest } });
+  } catch (error) {
+    console.error('Get earliest date error:', error);
+    res.status(500).json({ success: false, message: 'Error fetching earliest date' });
+  }
+});
+
 // GET /api/admin/revenue
 router.get('/revenue', auth, permission('can_view_revenue'), async (req, res) => {
   try {
@@ -493,7 +508,7 @@ router.get('/revenue', auth, permission('can_view_revenue'), async (req, res) =>
     });
   } catch (error) {
     console.error('Get revenue error:', error);
-    res.status(500).json({ success: false, message: 'เกิดข้อผิดพลาดในการดึงข้อมูลรายรับ' });
+    res.status(500).json({ success: false, message: 'ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນລາຍຮັບ' });
   }
 });
 

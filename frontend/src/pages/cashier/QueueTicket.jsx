@@ -89,7 +89,7 @@ const QueueTicket = ({ queueNumber, priority, patientName, onClose }) => {
 
           {/* Footer */}
           <div className="text-center pt-4 border-t border-gray-300">
-            <p className="text-xs text-gray-500">ກະລຸນາລໍຖ້າເຮັຍກຊື່</p>
+            <p className="text-xs text-gray-500">ກະລຸນາລໍຖ້າເອີ້ນຊື່</p>
           </div>
         </div>
       </div>

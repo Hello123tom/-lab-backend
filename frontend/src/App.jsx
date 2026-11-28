@@ -108,7 +108,7 @@ function App() {
         element={
           <ProtectedRoute>
             <Layout>
-              <PermissionGuard permission="can_enter_results">
+              <PermissionGuard permissions={['can_enter_results', 'can_process_payment']}>
                 <LabResultReport />
               </PermissionGuard>
             </Layout>

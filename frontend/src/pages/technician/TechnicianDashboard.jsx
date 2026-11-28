@@ -100,7 +100,7 @@ const TechnicianDashboard = () => {
       await api.patch(`/api/queues/${queueId}/call`)
       fetchQueues()
     } catch (err) {
-      setError(err.response?.data?.message || 'ເກີດຂໍ້ຜິດພາດໃນການເຮັຍກຄິວ')
+      setError(err.response?.data?.message || 'ເກີດຂໍ້ຜິດພາດໃນການເອີ້ນຄິວ')
     }
   }
 
@@ -122,7 +122,7 @@ const TechnicianDashboard = () => {
     }
   }
 
-  const activeQueues = queues.filter(q => q.Status === 'Calling' || q.Status === 'In Progress')
+  const activeQueues = queues.filter(q => q.Status === 'Calling' || q.Status === 'In Progress' || q.Status === 'Completed')
   const waitingQueues = queues.filter(q => q.Status === 'Waiting')
 
   return (
@@ -180,7 +180,7 @@ const TechnicianDashboard = () => {
                   <div className="flex items-center gap-2">
                     {getPaymentStatusBadge(queue.Payment_Status)}
                     <span className="text-sm text-gray-500">
-                      {queue.Status === 'Calling' ? 'ກຳລັງເອີ້ນ' : 'ກຳລັງຕຣວ'}
+                      {queue.Status === 'Calling' ? 'ກຳລັງເອີ້ນ' : queue.Status === 'In Progress' ? 'ກຳລັງຕວດ' : 'ຕວດສຳເລັດແລ້ວ'}
                     </span>
                   </div>
                 </div>
@@ -206,6 +206,13 @@ const TechnicianDashboard = () => {
                     )}
                     {queue.Status === 'In Progress' && (
                       <>
+                        <button
+                          onClick={() => navigate(`/technician/order/${queue.Order_ID}`)}
+                          className="flex-1 px-3 py-2 rounded-lg text-white font-medium text-sm transition-all duration-200 hover:opacity-90"
+                          style={{ backgroundColor: '#3b82f6' }}
+                        >
+                          ເຂົ້າໄປຕວດ
+                        </button>
                         <button
                           onClick={() => handleUpdateStatus(queue.Queue_ID, 'Completed')}
                           className="flex-1 px-3 py-2 rounded-lg bg-green-500 text-white font-medium text-sm transition-all duration-200 hover:opacity-90"
@@ -279,7 +286,7 @@ const TechnicianDashboard = () => {
                     className="w-full px-3 py-2 rounded-lg text-white font-medium text-sm transition-all duration-200 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{ backgroundColor: '#1e3a5f' }}
                   >
-                    ເຮັຍກຄິວ
+                    ເອີ້ນຄິວ
                   </button>
                 )}
               </div>
